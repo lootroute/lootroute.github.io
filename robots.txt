@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /gta6/full-guide.html
+Sitemap: https://lootroute.github.io/sitemap.xml
