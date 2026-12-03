@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>LootRoute stats</title>
+<style>body{background:#0d0b1f;color:#ecebf5;font:15px/1.5 system-ui,Arial;margin:0;padding:16px}h1{font-size:22px}table{border-collapse:collapse;width:100%;max-width:900px}th,td{border-bottom:1px solid #2a2550;padding:6px 8px;text-align:right}th:first-child,td:first-child{text-align:left}th{color:#ffb347}.z{color:#555}.tot{font-weight:800;color:#00e5c7}</style></head>
+<body><h1>LootRoute — site visits and Unlock clicks (since Dec 3, 2026)</h1><p id="s">Loading…</p><div id="out"></div>
+<script>
+var NS='lootroute-gta6',G='https://abacus.jasoncameron.dev/get/'+NS+'/';
+var pages=['hub','money','fastest-cars','keep-cars','police','hidden-tricks','stats','full-guide'],srcs=['fb','ig','tt','yt','pin','search','direct','other'];
+function get(k){return fetch(G+k).then(function(r){return r.ok?r.json():{value:0}}).then(function(j){return j.value||0}).catch(function(){return 0})}
+(async function(){
+ var html='';
+ for(var kind of [['v','Visits'],['u','Unlock clicks']]){
+  var tot=await get(kind[0]+'-all');
+  html+='<h2>'+kind[1]+': <span class="tot">'+tot+'</span></h2><table><tr><th>Page</th>'+srcs.map(function(s){return '<th>'+s+'</th>'}).join('')+'<th>Total</th></tr>';
+  var colT=srcs.map(function(){return 0});
+  for(var p of pages){
+   var vals=await Promise.all(srcs.map(function(s){return get(kind[0]+'-'+p+'-'+s)}));
+   var t=vals.reduce(function(a,b){return a+b},0); vals.forEach(function(v,i){colT[i]+=v});
+   html+='<tr><td>'+p+'</td>'+vals.map(function(v){return '<td class="'+(v?'':'z')+'">'+v+'</td>'}).join('')+'<td class="tot">'+t+'</td></tr>';
+  }
+  html+='<tr><td><b>Total</b></td>'+colT.map(function(v){return '<td class="tot">'+v+'</td>'}).join('')+'<td class="tot">'+colT.reduce(function(a,b){return a+b},0)+'</td></tr></table>';
+ }
+ document.getElementById('out').innerHTML=html; document.getElementById('s').textContent='Updated '+new Date().toLocaleString();
+})();
+</script></body></html>
